@@ -1,0 +1,107 @@
+@use 'functions' as f;
+
+// FONTS
+// variable font --> monospace
+@font-face {
+  font-display: swap;  
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 100 900; /* entire range! */
+  src: url(../assets/fonts/JetBrainsMono-Italic-VariableFont_wght.ttf) format("truetype-variations");
+}
+
+@font-face {
+  font-display: swap;  
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 900; /* entire range! */
+  src: url(../assets/fonts/JetBrainsMono-VariableFont_wght.ttf) format("truetype-variations");
+}
+
+// static fonts
+@font-face {
+  font-display: swap;  
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url(../assets/fonts/static/JetBrainsMono-Bold.ttf) format("truetype");
+}
+
+@font-face {
+  font-display: swap;  
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 700;
+  src: url(../assets/fonts/static/JetBrainsMono-BoldItalic.ttf) format("truetype");
+}
+
+// VARIABLES
+:root{
+    // colors
+    --c-white: hsl(0, 0%, 100%);
+    --c-black: hsl(0, 0%, 0%);
+    --c-grey-950: hsl(255, 22%, 4%);
+    --c-grey-900: hsl(248, 17%, 9%);
+    --c-grey-850: hsl(248, 15%, 11%);
+    --c-grey-800: hsl(247, 11%, 15%);
+    --c-grey-700: hsl(248, 5%, 34%);
+    --c-grey-600: hsl(251, 9%, 53%);
+    --c-grey-200: hsl(252, 11%, 91%);
+    --c-green-200: hsl(127, 100%, 82%);
+    --c-yellow-300: hsl(42, 91%, 68%);
+    --c-orange-400: hsl(13, 95%, 66%);
+    --c-red-500: hsl(0, 91%, 63%);
+    --c-gradient-1: linear-gradient(to right, hsl(248, 17%, 9%) 0%, hsl(255, 22%, 4%) 100%);
+
+    // typography
+    --text-1-font-size: #{f.rem(32)};
+    --text-1-line-height: 1.3125;
+
+    --text-2-font-size: #{f.rem(24)};
+    --text-2-line-height: 1.333;
+
+    --text-3-font-size: #{f.rem(18)};
+    --text-3-line-height: 1.333;
+
+    --text-4-font-size: #{f.rem(16)};
+    --text-4-line-height: 1.25;
+}
+
+// DEFAULT STYLING
+html{
+    box-sizing: border-box;
+    letter-spacing: 0;
+    background-color: var(--c-grey-950);    
+}
+
+html, body{
+    @media (min-width: f.em(600)) {
+        max-height: f.em(1024);
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+img{
+    display: block;
+}
+
+html,
+button,
+input {
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-weight: 700;
+}
+
+main{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+

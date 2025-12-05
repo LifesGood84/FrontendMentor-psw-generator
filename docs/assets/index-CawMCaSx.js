@@ -1,0 +1,21 @@
+(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))o(t);new MutationObserver(t=>{for(const s of t)if(s.type==="childList")for(const a of s.addedNodes)a.tagName==="LINK"&&a.rel==="modulepreload"&&o(a)}).observe(document,{childList:!0,subtree:!0});function l(t){const s={};return t.integrity&&(s.integrity=t.integrity),t.referrerPolicy&&(s.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?s.credentials="include":t.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function o(t){if(t.ep)return;t.ep=!0;const s=l(t);fetch(t.href,s)}})();const c=document.querySelector(".generator__slider"),E=document.querySelector(".generator__length-value"),L=document.querySelectorAll(".generator__checkbox"),M=document.querySelector(".generator__button"),f=document.querySelector(".generator__password"),_=document.querySelector(".generator__copy-btn"),b=document.querySelector(".generator__strength-name"),i=document.querySelector(".generator__icons");let r="",g=!1,d=!1,p=!1,u=!1;const h="abcdefghijklmnopqrstuvwxyz".toUpperCase(),m="abcdefghijklmnopqrstuvwxyz",y="0123456789",w=`~!@#$%^&*()-_=+{}[]:;",./<>?'\\`;c.addEventListener("input",()=>{c.style.setProperty("--value",c.value),E.innerHTML=c.value});L.forEach(n=>{n.addEventListener("click",()=>{n.name==="first"&&(g=n.checked),n.name=="second"&&(d=n.checked),n.name=="third"&&(p=n.checked),n.name=="fourth"&&(u=n.checked)})});function v(){let n="",e="",l="",o="",t="";if(g&&(n+=h),d&&(n+=m),p&&(n+=y),u&&(n+=w),n.length===0){console.log("no data to create a password");return}do{r="";for(let s=0;s<E.innerHTML;s++){const a=Math.floor(Math.random()*n.length);r+=n[a]}e=[...r].some(s=>h.includes(s)),l=[...r].some(s=>m.includes(s)),o=[...r].some(s=>y.includes(s)),t=[...r].some(s=>w.includes(s))}while(e!==g||l!==d||o!==p||t!==u);f.innerHTML=r,f.style.color="var(--c-grey-200)",console.log(r)}M.addEventListener("click",n=>{n.preventDefault(),v(),T()});_.addEventListener("click",n=>{n.preventDefault(),navigator.clipboard.writeText(f.innerHTML).then(()=>{console.log("Copied to clipboard"),_.classList.add("show-before"),setTimeout(()=>{_.classList.remove("show-before")},3e3)}).catch(e=>{console.error("failed to copy: ",e)})});function T(){let n=0,e="";switch(g&&(n+=1),d&&(n+=1),p&&(n+=1),u&&(n+=1),console.log(n),console.log(r.length),!0){case n===1:r.length<8?e="VERY WEAK":r.length>=8&&r.length<11?e="WEAK":r.length>=11&&r.length<14?e="MEDIUM":e="STRONG",console.log(e);break;case n===2:r.length<7?e="VERY WEAK":r.length>=7&&r.length<10?e="WEAK":r.length>=10&&r.length<13?e="MEDIUM":e="STRONG",console.log(e);break;case n===3:r.length<6?e="VERY WEAK":r.length>=6&&r.length<9?e="WEAK":r.length>=9&&r.length<12?e="MEDIUM":e="STRONG",console.log(e);break;case n===4:r.length<5?e="VERY WEAK":r.length>=5&&r.length<8?e="WEAK":r.length>=8&&r.length<11?e="MEDIUM":e="STRONG",console.log(e);break}switch(b.innerHTML=e,!0){case e==="VERY WEAK":i.innerHTML=`
+            <span class="generator__icon generator__icon-red"></span>
+            <span class="generator__icon"></span>
+            <span class="generator__icon"></span>
+            <span class="generator__icon"></span>
+            `;break;case e==="WEAK":i.innerHTML=`
+            <span class="generator__icon generator__icon-red"></span>
+            <span class="generator__icon generator__icon-red"></span>
+            <span class="generator__icon"></span>
+            <span class="generator__icon"></span>
+            `;break;case e==="MEDIUM":i.innerHTML=`
+            <span class="generator__icon generator__icon-yellow"></span>
+            <span class="generator__icon generator__icon-yellow"></span>
+            <span class="generator__icon generator__icon-yellow"></span>
+            <span class="generator__icon"></span>
+            `;break;case e==="STRONG":i.innerHTML=`
+            <span class="generator__icon generator__icon-green"></span>
+            <span class="generator__icon generator__icon-green"></span>
+            <span class="generator__icon generator__icon-green"></span>
+            <span class="generator__icon generator__icon-green"></span>
+            `;break}}
